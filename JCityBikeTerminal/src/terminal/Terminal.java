@@ -81,12 +81,17 @@ public class Terminal {
                     break;
 
                 case 8:
+                	ui.printCardState(card.debugState());
+                	break;
+                
+                case 9:
+                	putBackBikeLate();
+                	break;
+
+                case 10:
                     running = false;
                     break;
 
-                case 9:
-                    ui.printCardState(card.debugState());
-                    break;
             }
         }
 
@@ -113,9 +118,15 @@ public class Terminal {
             throws IOException, CadTransportException {
 
         ui.printResult(
-            card.putBack(),
+            card.putBackLate(),
             "Vélo retourné."
         );
+    }
+    
+    private void putBackBikeLate() 
+    		throws IOException, CadTransportException  {
+    	
+    	ui.printResult(card.putBackLate(), "");
     }
 
     // ==================== Subscription ====================

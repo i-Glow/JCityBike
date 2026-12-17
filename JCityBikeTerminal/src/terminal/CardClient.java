@@ -141,6 +141,15 @@ public final class CardClient implements AutoCloseable {
 
         return execute(INS_PUT_BACK, data);
     }
+    
+    public int putBackLate()
+            throws IOException, CadTransportException {
+
+        TerminalData data = new TerminalData()
+            .setTomorrowDate();
+
+        return execute(INS_PUT_BACK, data);
+    }    
 
     // ==================== Subscription ====================
 

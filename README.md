@@ -91,8 +91,9 @@ Le terminal se connecte automatiquement à `localhost:9025`, met la carte sous t
 | 5      | Consulter le solde                                |
 | 6      | Lever la suspension avec le PUK                   |
 | 7      | Débloquer la carte avec le PUK                    |
-| 8      | Quitter                                           |
-| 9      | Debug : afficher l'état de la carte               |
+| 8      | Debug : afficher l'état de la carte               |
+| 9      | Test : Restituer un vélo en retard (1 jour)       |
+| 10     | Quitter                                           |
 
 ## Configuration initiale de la carte
 
@@ -186,17 +187,26 @@ Les dates utilisent le même encodage sur cinq octets que les commandes entrante
 | `6E00` | CLA non prise en charge                       |
 | `6F00` | Erreur interne de la carte                    |
 
-## Scénario de test rapide
+## Scénario de test
 
-1. Sur une carte nouvellement installée, sélectionner l'option 9 et vérifier le solde initial et le nombre d'utilisations disponibles.
+1. Sur une carte nouvellement installée, sélectionner l'option 8 et vérifier le solde initial et le nombre d'utilisations disponibles.
 2. Recharger 10 € avec le PIN `1234`.
 3. Acheter un abonnement mensuel.
 4. Emprunter un vélo électrique.
 5. Restituer le vélo le même jour.
 6. Afficher l'état de la carte : le solde attendu est de 2 €, il reste une location électrique incluse et 16 utilisations, et aucun vélo n'est loué.
-7. Consulter le solde 16 fois pour épuiser les utilisations.
-8. Vérifier par le débogage que la carte est expirée et qu'il ne reste aucune utilisation.
-9. Consulter de nouveau le solde : le code `9C01` doit être retourné.
+7. Emprunter un vélo.
+8. Restituer le vélo en retard.
+9. Afficher l'état de la carte : la carte est suspendu.
+10. Débloquer la carte avec le code PUK `123456`.
+11. Echec : la carte est suspendu et n'est pas bloqué.
+12. Lever la suspension avec le code PUK `123456`.
+13. Recharger la carte avec un code PIN incorrecte (qui n'est pas `1234`) 3 fois.
+14. Afficher l'état de la carte : la carte est bloqué.
+15. Débloquer la carte avec le code PUK `123456`.
+16. Epuiser les utilisations de la carte pour la faire expirer en consultant le sode.
+17. Vérifier par le débogage que la carte est expirée et qu'il ne reste aucune utilisation.
+18. Consulter de nouveau le solde : le code `9C01` doit être retourné.
 
 ## Limites et améliorations possibles
 

@@ -41,13 +41,14 @@ public final class TerminalUI {
         System.out.println("5 - Consulter votre solde");
         System.out.println("6 - Lever la suspension");
         System.out.println("7 - Débloquer la carte");
-        System.out.println("8 - Quitter");
-        System.out.println("9 - Debug : état de la carte");
+        System.out.println("8 - Debug : état de la carte");
+        System.out.println("9 - Test : Restituer un vélo en retard");
+        System.out.println("10 - Quitter");
         System.out.println("----------------------------");
     }
 
     public int readChoice() {
-        return readInteger("Votre choix : ", 1, 9);
+        return readInteger("Votre choix : ", 1, 10);
     }
 
     // ==================== Input validation ====================

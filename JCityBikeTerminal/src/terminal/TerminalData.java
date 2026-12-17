@@ -28,6 +28,10 @@ public final class TerminalData {
     public TerminalData setCurrentDate() {
         return setDate(LocalDateTime.now());
     }
+    
+    public TerminalData setTomorrowDate() {
+    	return setDate(LocalDateTime.now().plusDays(1));
+    }
 
     public TerminalData setBikeType(byte bikeType) {
         data[BIKE_TYPE_OFFSET] = bikeType;
